@@ -6,7 +6,9 @@ I build small, clearly scoped workflows for small businesses that want to reduce
 
 My focus is a complete, understandable process: agree on the input and expected output, build the workflow, test normal and repeat inputs, and document how to use it.
 
-I am studying AI automation at GoIT. My portfolio contains seven independent demo and training projects. The results below come from sample or synthetic data.
+I completed the AI Automator program at GoIT and earned the [Fundamentals of Agents](https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/Vadym7799/2026-12-15.png) certificate for Unit 1 of the Hugging Face Agents Course.
+
+My portfolio contains independent demo and training projects. The results below come from sample or synthetic data.
 
 ### Selected projects
 
