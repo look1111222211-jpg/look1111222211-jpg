@@ -1,42 +1,30 @@
-# CRM sales reporting — structured deal assessments
+# Which Zoho CRM deals need a call today?
 
-![CRM Sales Reporting — demo project with eight unique Deal IDs and zero duplicate rows in a replay test.](../assets/crm-sales-reporting-cover.png)
+I built a daily brief and a weekly review for sales managers. Each flagged deal comes with a reason and a suggested next step, based on the team’s notes, calls and open tasks.
 
-**Type:** Independent portfolio demo using synthetic Zoho CRM data.
+## What the reports showed
 
-## Why I built it
+**Daily brief.** The summary covered 12 sample deals. Seven received a more detailed review.
 
-Deal context can be spread across CRM records, notes, calls and tasks. I wanted to combine that context into consistent reports and practise updating an existing report without creating another row for the same deal.
+**Weekly review.** Of eight deals in a separate review, three needed urgent attention. The report marked three as medium priority and two as normal.
 
-## What I built
+**Repeat check.** I ran the update again. Google Sheets still held eight rows, one for each deal.
 
-Three n8n reporting workflows produce a daily sales brief, a weekly deal-health review and a Friday forecast. A separate context-tool workflow retrieves the relevant Zoho CRM information for the AI agent. Structured output is validated before Google Sheets is updated by Deal ID. Telegram delivers reports and priority alerts.
+[View the reports and sample results](https://nova-slice-e68.notion.site/3ecf35dfa98a80688d0ee26e116d66d2)
 
-**Flow:** Zoho CRM context → AI assessment → structured-output checks → update Sheets by Deal ID → deliver report or alert.
+<details>
+<summary>How I checked for duplicate rows</summary>
 
-## Why this approach
+I connected Zoho CRM to n8n. The daily brief, weekly review and Friday forecast draw on the same records. The workflow checks the AI assessment, matches the deal ID to its row in Google Sheets and sends the report or alert to Telegram.
 
-A reusable context tool keeps data retrieval separate from reporting. The Deal ID is a stable update key, so a repeated assessment can replace the existing row. A defined output structure makes missing fields easier to detect before writing results.
+I verified that each update kept the existing row. The screenshot shows eight rows, eight unique deals and zero duplicates.
 
-## Test results
+![The repeated update left eight rows for eight deals in Google Sheets.](../assets/sales-replay-proof.png)
 
-- The pipeline summary covered 12 sample deals; seven selected deals received a detailed AI review.
-- In a separate scoring test, eight deals were scored: three Critical, three Medium and two Normal.
-- After repeated writes: eight rows, eight unique Deal IDs and zero duplicate rows.
-- Successful executions were captured for all three reporting workflows and the context workflow.
+I checked the reports using sample data. I did not measure forecast accuracy or changes in sales.
 
-## Replay-test evidence
+</details>
 
-![Repeat-write check: eight rows, eight unique Deal IDs and zero duplicates after the existing scores were updated.](../assets/sales-replay-proof.png)
+[More projects on GitHub](../README.md)
 
-## Current limits
-
-The records are demo data. The priority ratings are model outputs, not proof of revenue impact or forecast accuracy. Production business ROI was not measured.
-
-## What I learned
-
-Repeated runs should update the same business entity consistently. Stable record keys and output validation are as important as the report prompt.
-
-**Tools:** n8n, Zoho CRM, Google Sheets, OpenRouter, JavaScript, Telegram.
-
-[Portfolio and execution evidence](https://nova-slice-e68.notion.site/3ecf35dfa98a80688d0ee26e116d66d2)
+[original-cover]: ../assets/crm-sales-reporting-cover.png

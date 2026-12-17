@@ -1,38 +1,26 @@
-# Telegram assistant — FAQ, AI answers and image generation
+# Answer common questions in Ukrainian and English on Telegram
 
-**Type:** Independent demo/training project.
+A team that answers the same questions every day can keep approved replies in one place. I built a Telegram assistant that returns a saved answer when it recognises the question.
 
-## Why I built it
+For a new request, the team can ask for a draft or an image and review it in the same chat.
 
-A small assistant can put common answers and selected AI actions in one familiar chat interface. I wanted simple requests to have a predictable route and generation failures to produce clear feedback.
+[Watch the assistant respond in Telegram](https://www.loom.com/share/9474b7fe28b64340b0fed43bc34c9890)
 
-## What I built
+## What I checked
 
-A 13-node n8n workflow routes messages to predefined FAQ answers, AI text responses, or image generation. FAQ replies in Ukrainian and English can return without an AI API call. Text generation uses GPT-4o mini. Image commands select a portrait Instagram format or landscape Facebook format, generate an image and return it to Telegram. Typing indicators and image-error fallbacks support the chat experience.
+I used sample requests to test both image formats. A portrait image for Instagram and a landscape image for Facebook arrived in the chat for review.
 
-**Flow:** Telegram message → request routing → FAQ / AI text / generated image → reply in the same chat.
+Each request starts fresh. The assistant cannot refer back to previous messages, interpret an uploaded image or process a voice note.
 
-## Why this approach
+<details>
+<summary>How the assistant chooses a response</summary>
 
-Known FAQs do not need a model call. Separate generation routes make their inputs and outputs easier to inspect. Explicit image dimensions produce the intended output format without an extra manual resize step.
+The n8n workflow checks for an approved answer first. It can return a match in either language without generating a new reply.
 
-## Implementation and demonstration evidence
+For new content, the assistant can draft text or create an image. The two sizes are 1024 × 1536 pixels for portrait and 1536 × 1024 for landscape. The chat shows a typing indicator while the assistant works and a message if image generation fails.
 
-- 13 nodes in the implemented workflow.
-- Two generated image formats: 1024×1536 portrait and 1536×1024 landscape.
-- The recorded demo shows real generated images delivered in Telegram.
-- Typing and image-error branches are present in the workflow.
+I used the Telegram Bot API, GPT-4o mini and GPT Image 1 Mini. This version has no connection to an external knowledge base.
 
-These are implementation and demo checks, not a measured customer-support improvement.
+</details>
 
-## Current limits
-
-This demo does not include inbound image understanding, a knowledge-base retrieval system, voice processing or conversational memory. Its image feature generates new images from prompts. Broader knowledge and account integrations would be separate additions.
-
-## What I learned
-
-A small bot is easier to explain and test when each supported request has a clear route. Predictable FAQ responses and visible failure messages are useful alongside AI generation.
-
-**Tools:** n8n, Telegram Bot API, OpenAI, GPT-4o mini, GPT Image 1 Mini, JavaScript.
-
-[Workflow walkthrough](https://www.loom.com/share/9474b7fe28b64340b0fed43bc34c9890) · [Full portfolio](https://nova-slice-e68.notion.site/Vadym-Dudka-3b7f35dfa98a80d485cfdf6ecab41b67)
+[More projects on GitHub](../README.md) · [Full portfolio](https://nova-slice-e68.notion.site/Vadym-Dudka-3b7f35dfa98a80d485cfdf6ecab41b67)

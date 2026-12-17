@@ -1,35 +1,24 @@
-# HouseBox — support ticket routing and SLA checks
+# Which customer needs an answer first?
 
-**Type:** Independent training project for an e-commerce support scenario.
+One shopper reports a broken lamp. Another asks when an order will arrive. I built an n8n automation for an online shop’s shared inbox. It gives the damage report priority and assigns both requests to the right people.
 
-## Why I built it
+A manager gets an alert if a reply is overdue.
 
-Support emails need a consistent place to record ownership, priority and follow-up status. I wanted to practise a complete intake-to-reporting process rather than an isolated AI classification step.
+## What happened with 17 sample emails
 
-## What I built
+- **15 requests** reached the right teams.
+- **2 spam messages** stayed out of the support queue.
+- Processing the same emails again created **no duplicate tickets**.
 
-Six connected n8n workflows cover Gmail intake, AI classification, owner assignment, priority rules, SLA escalation, error logging and on-demand reports. Google Sheets stores tickets and message logs, Telegram delivers notifications, and Google Docs holds reports.
+[See the sample inbox and the checks I ran](https://nova-slice-e68.notion.site/3fbf35dfa98a81aba5e1d06da1704c54)
 
-**Flow:** Gmail message → classify and route → save ticket/message state → notify the owner → check SLA status → escalate or report.
+<details>
+<summary>How the team tracks overdue replies</summary>
 
-## Why this approach
+I used n8n to sort messages from Gmail, keep a record of each request in Google Sheets and notify the person responsible in Telegram. Managers can request a summary in Google Docs.
 
-Separate workflows keep intake, escalation and reporting easier to inspect. Stored ticket/message state makes repeated processing testable. Escalation levels give an explicit next action when a request remains unresolved.
+I checked three stages of escalation manually. The scheduled check is paused. These tests cover assignment and alerts. I did not measure response times in a live shop.
 
-## Test results
+</details>
 
-- 17 synthetic emails: 15 customer requests and two spam messages.
-- Replay checks found no duplicate ticket IDs.
-- Manual checks exercised three escalation levels.
-
-## Current limits
-
-These are test results from a demo environment. The SLA schedule is paused in the demo. Unattended production scheduling and business response-time improvements were not measured.
-
-## What I learned
-
-A useful automation needs persistent state and visible failure paths, as well as the main successful route. Escalation rules also need clear boundaries and repeat tests.
-
-**Tools:** n8n, Gmail, Google Sheets, Google Docs, AI classification, Telegram.
-
-[Portfolio and execution evidence](https://nova-slice-e68.notion.site/3fbf35dfa98a81aba5e1d06da1704c54)
+[More projects on GitHub](../README.md)

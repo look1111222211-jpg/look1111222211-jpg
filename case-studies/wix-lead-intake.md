@@ -1,46 +1,30 @@
-# Wix lead intake — form data across business tools
+# From a Wix quote request to the sales team
 
-![Website Lead Intake — demo workflow connecting a form, Google Sheets, Zoho CRM and AI qualification.](../assets/wix-lead-intake-cover.png)
+When a customer asks for a quote on a service company’s website, the sales team needs the details in Zoho CRM. I used n8n to send them there directly from the Wix form.
 
-**Type:** Independent demo/training workflow.
+[Watch the request move through the four services](https://www.loom.com/share/a1f5f580da6949aa96f9aa5ede2e1563)
 
-## Why I built it
+## Where the enquiry goes
 
-A website submission often needs to reach a spreadsheet, CRM, notification channel and email-marketing tool. I wanted to practise mapping one form payload across these services and adding a structured AI qualification step.
+I followed one sample request through the system.
 
-## What I built
+- **Sales** receives the lead in Zoho CRM and a Telegram alert.
+- **Operations** gets a copy in Google Sheets.
+- **Marketing** sees a suggested priority in Klaviyo and the reason behind it.
 
-A Wix webhook enters n8n. The workflow extracts the form fields and branches to Google Sheets, Telegram and Zoho CRM. A separate AI qualification path prepares Klaviyo profile properties and list selection, then calls the Klaviyo profile-import and list-membership APIs.
+**Before launch**, I’d check what should happen when a customer submits the form twice. This version can create an extra lead, spreadsheet row and alert.
 
-**Flow:** Wix form → n8n field mapping → Sheets / notification / Zoho lead; AI qualification → parse result → Klaviyo profile create-or-update → add to list.
+<details>
+<summary>How the form connects to each service</summary>
 
-## Why this approach
+Wix sends the form to n8n. The workflow sends the relevant fields to each destination. It checks the email address on the Klaviyo branch, where it also creates or updates the customer profile and adds it to the selected list.
 
-Webhook intake avoids manual transfer from the website. Explicit field mapping makes the destination requirements visible. The AI result is parsed into structured fields for the marketing branch.
+Before connecting a live form, I’d move the checks for required fields ahead of all four destinations, use the submission ID to recognise repeats, and test a second order from the same customer. This project covers form intake. [Email approval and reminders](https://nova-slice-e68.notion.site/405f35dfa98a81f2b2b0c76ecaa12165) are a separate project.
 
-## Implementation evidence
+![The Wix form connects to Google Sheets, Telegram, Zoho CRM and Klaviyo in n8n.](../assets/wix-workflow.jpg)
 
-- 11-node n8n workflow.
-- Four destination services: Google Sheets, Telegram, Zoho CRM and Klaviyo.
-- Two Klaviyo API actions: profile create-or-update and list membership.
-- The portfolio includes a recorded walkthrough of the implemented route.
+</details>
 
-These counts describe the implementation. They are not a measured conversion gain or a large test corpus.
+[More projects on GitHub](../README.md) · [Full portfolio](https://nova-slice-e68.notion.site/Vadym-Dudka-3b7f35dfa98a80d485cfdf6ecab41b67)
 
-## Workflow evidence
-
-![Implemented n8n workflow: Wix webhook intake, operational branches, AI qualification and Klaviyo API actions.](../assets/wix-workflow.jpg)
-
-## Current limits and next improvement
-
-The current workflow does not implement a global duplicate-event gate: the Sheets append, Zoho create and notification branches can run again when a submission is repeated. Email cleanup and validation are in the Klaviyo branch, rather than a shared validation step before every destination. There is no timed follow-up sequence or stop-on-reply behavior in this demo.
-
-A useful next version would validate required fields before branching, persist a submission ID, and test that retries do not repeat records or notifications.
-
-## What I learned
-
-Connecting services is only one part of lead intake. Shared validation and repeat protection need their own design and tests.
-
-**Tools:** n8n, Wix webhooks, Google Sheets, Zoho CRM, Klaviyo API, OpenRouter, JavaScript, Telegram Bot API.
-
-[Workflow walkthrough](https://www.loom.com/share/a1f5f580da6949aa96f9aa5ede2e1563) · [Full portfolio](https://nova-slice-e68.notion.site/Vadym-Dudka-3b7f35dfa98a80d485cfdf6ecab41b67)
+[original-cover]: ../assets/wix-lead-intake-cover.png
